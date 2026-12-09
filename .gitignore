@@ -51,6 +51,8 @@ logs/
 
 # Local environment override (not tracked)
 local-env.yml
+# 本地备份副本（历史 ECS 版曾含服务器明文密码，禁止入库）
+local-env.yml.bak-*
 docker/.env
 
 !*/build/*.java
