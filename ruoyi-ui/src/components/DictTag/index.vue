@@ -56,20 +56,30 @@ export default {
       if (typeof this.value === 'number' || typeof this.value === 'boolean') return [this.value]
       return Array.isArray(this.value) ? this.value.map(item => '' + item) : String(this.value).split(this.separator)
     },
-    unmatch() {
-      this.unmatchArray = []
+    // 纯计算：与 options 不匹配的 value 项
+    unmatchedItems() {
       // 没有value不显示
-      if (this.value === null || typeof this.value === 'undefined' || this.value === '' || this.options.length === 0) return false
-      // 传入值为数组
-      let unmatch = false // 添加一个标志来判断是否有未匹配项
+      if (this.value === null || typeof this.value === 'undefined' || this.value === '' || this.options.length === 0) return []
+      const items = []
       this.values.forEach(item => {
         if (!this.options.some(v => v.value == item)) {
-          this.unmatchArray.push(item)
-          unmatch = true // 如果有未匹配项，将标志设置为true
+          items.push(item)
         }
       })
-      return unmatch // 返回标志的值
+      return items
     },
+    unmatch() {
+      return this.unmatchedItems.length > 0
+    },
+  },
+  watch: {
+    // unmatchArray 由纯计算结果同步而来，避免在 computed 内产生副作用
+    unmatchedItems: {
+      immediate: true,
+      handler(items) {
+        this.unmatchArray = items
+      }
+    }
   },
   methods: {
     isValueMatch(itemValue) {

@@ -19,6 +19,7 @@ const mutations = {
         }
       }
     } catch (e) {
+      // 忽略：key 不存在时无需处理
     }
   },
   CLEAN_DICT: (state) => {

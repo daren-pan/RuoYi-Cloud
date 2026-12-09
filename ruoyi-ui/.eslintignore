@@ -1,0 +1,4 @@
+# 构建产物与三方代码不参与 lint
+node_modules/
+dist/
+build/
