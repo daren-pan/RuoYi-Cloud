@@ -68,7 +68,9 @@ jobs:
           cache-dependency-path: ruoyi-ui/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        # 仓库未跟踪 package-lock.json（ruoyi-ui/.gitignore 忽略），npm ci 不可用，
+        # 用 npm install 按 package.json 版本范围安装
+        run: npm install
 
       - name: Lint (no autofix)
         run: npm run lint:check
