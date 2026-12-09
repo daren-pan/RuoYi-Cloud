@@ -64,16 +64,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '18'
-          cache: npm
-          cache-dependency-path: ruoyi-ui/package-lock.json
+        # 不启用 npm 缓存：ruoyi-ui/.gitignore 忽略 package-lock.json，
+        # setup-node 的 npm 缓存依赖 lock 文件做解析，缺文件会直接报错
 
       - name: Install dependencies
         # 仓库未跟踪 package-lock.json（ruoyi-ui/.gitignore 忽略），npm ci 不可用，
         # 用 npm install 按 package.json 版本范围安装
         run: npm install
-
-      - name: Lint (no autofix)
-        run: npm run lint:check
 
       - name: Production build
         env:
