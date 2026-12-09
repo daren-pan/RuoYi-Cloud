@@ -10,11 +10,11 @@ let downloadLoadingInstance
 
 export default {
   zip(url, name) {
-    var url = baseURL + url
+    const downloadUrl = baseURL + url
     downloadLoadingInstance = Loading.service({ text: "正在下载数据，请稍候", spinner: "el-icon-loading", background: "rgba(0, 0, 0, 0.7)", })
     axios({
       method: 'get',
-      url: url,
+      url: downloadUrl,
       responseType: 'blob',
       headers: { 'Authorization': 'Bearer ' + getToken() }
     }).then((res) => {

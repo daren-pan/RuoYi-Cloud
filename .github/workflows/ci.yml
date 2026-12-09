@@ -72,6 +72,9 @@ jobs:
         # 用 npm install 按 package.json 版本范围安装
         run: npm install
 
+      - name: Lint (no autofix)
+        run: npm run lint:check
+
       - name: Production build
         env:
           NODE_OPTIONS: --openssl-legacy-provider

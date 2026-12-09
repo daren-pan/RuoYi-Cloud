@@ -328,7 +328,7 @@ export default {
         password: [
           { required: true, message: "用户密码不能为空", trigger: "blur" },
           { min: 5, max: 20, message: '用户密码长度必须介于 5 和 20 之间', trigger: 'blur' },
-          { pattern: /^[^<>"'|\\]+$/, message: "不能包含非法字符：< > \" ' \\\ |", trigger: "blur" }
+          { pattern: /^[^<>"'|\\]+$/, message: "不能包含非法字符：< > \" ' \\ |", trigger: "blur" }
         ],
         email: [
           {
@@ -515,7 +515,7 @@ export default {
         inputErrorMessage: "用户密码长度必须介于 5 和 20 之间",
         inputValidator: (value) => {
           if (/<|>|"|'|\||\\/.test(value)) {
-            return "不能包含非法字符：< > \" ' \\\ |"
+            return "不能包含非法字符：< > \" ' \\ |"
           }
         },
       }).then(({ value }) => {
